@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>✨ 玄学密录 · 五则秘法 ✨</title>
+    <style>
+        /* 重置 & 基础神秘暗调风格 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0712;  /* 最深底色 */
+            min-height: 100vh;
+            font-family: 'Cormorant Garamond', 'Times New Roman', 'Didot', 'Bodoni', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.2rem;
+            position: relative;
+            color: #ece8f0;
+            line-height: 1.6;
+            
+            /* 星空背景 — 深邃紫黑渐变 + 闪烁的星尘 */
+            background: radial-gradient(ellipse at 40% 50%, #1e1530 0%, #0a0515 80%);
+            background-attachment: fixed;
+        }
+
+        /* 闪烁的星星：用伪元素制造无数小光点 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(1px 1px at 15% 30%, #fff8e7 1px, transparent 1px),
+                radial-gradient(1px 1px at 72% 45%, #f3d9ff 1px, transparent 1px),
+                radial-gradient(2px 2px at 10% 80%, #bfa5d9 1px, transparent 2px),
+                radial-gradient(1px 1px at 93% 18%, #cbb2f0 1px, transparent 1px),
+                radial-gradient(2px 2px at 28% 70%, #ead3ff 1px, transparent 2px),
+                radial-gradient(1px 1px at 52% 92%, #ffecdd 1px, transparent 1px),
+                radial-gradient(2px 2px at 84% 63%, #ccaaff 1px, transparent 2px),
+                radial-gradient(1px 1px at 45% 10%, #dbbfff 1px, transparent 1px),
+                radial-gradient(1px 1px at 5% 50%, #eddcff 1px, transparent 1px),
+                radial-gradient(2px 2px at 67% 80%, #b59fd6 1px, transparent 2px),
+                radial-gradient(3px 3px at 33% 22%, #dfc7ff 1px, transparent 3px);
+            background-repeat: repeat;
+            background-size: 250px 250px;
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* 主容器 — 让内容浮在星星之上 */
+        .grimoire {
+            max-width: 560px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+            backdrop-filter: blur(1px);
+        }
+
+        /* 秘典卷首 */
+        .arcane-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .moon-sigil {
+            font-size: 3rem;
+            letter-spacing: 0.5rem;
+            filter: drop-shadow(0 0 10px #9f7aea);
+            margin-bottom: 0.2rem;
+            color: #f2e6ff;
+        }
+
+        .arcane-header h1 {
+            font-size: 3rem;
+            font-weight: 400;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: #f0e9ff;
+            text-shadow: 0 0 15px #ab8bff, 0 0 30px #6b4b9a;
+            margin-bottom: 0.5rem;
+            font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+        }
+
+        .arcane-header h1 span {
+            font-size: 2.4rem;
+            display: block;
+            letter-spacing: 12px;
+            font-weight: 300;
+            color: #ccb5ff;
+        }
+
+        .sub-mystic {
+            background: rgba(28, 18, 48, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(210, 180, 255, 0.3);
+            border-radius: 60px;
+            padding: 0.6rem 1.8rem;
+            display: inline-block;
+            color: #e2c9ff;
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px -10px #2e1b4e;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        .sub-mystic i {
+            font-style: normal;
+            margin: 0 8px;
+            color: #f0c5ff;
+        }
+
+        /* 卡片 — 神秘玻璃质感 */
+        .card {
+            background: rgba(16, 10, 28, 0.6);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(200, 170, 255, 0.25);
+            border-radius: 40px;
+            padding: 1.8rem 1.8rem 1.5rem 2rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 30px 40px -25px #0e002a, 0 0 0 1px rgba(170, 130, 240, 0.2) inset, 0 0 30px -5px #502e8a;
+            transition: all 0.3s ease;
+            color: #f3ebff;
+        }
+
+        .card:hover {
+            border-color: rgba(220, 190, 255, 0.6);
+            box-shadow: 0 30px 50px -20px #3e2266, 0 0 0 1px #c6abff inset, 0 0 40px #6d48b0;
+            transform: translateY(-3px);
+        }
+
+        /* 标题区：带有神秘序号 */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed rgba(200, 170, 255, 0.4);
+            padding-bottom: 0.75rem;
+        }
+
+        .sigil-number {
+            font-size: 2.5rem;
+            font-weight: 500;
+            color: #c8a2ff;
+            text-shadow: 0 0 12px #b385ff;
+            font-family: 'Times New Roman', serif;
+            line-height: 1;
+            min-width: 55px;
+            text-align: center;
+            background: rgba(45, 25, 70, 0.7);
+            border-radius: 100px;
+            padding: 0.2rem 0.2rem 0.2rem 0;
+            border: 1px solid #b085e0;
+            box-shadow: 0 0 10px #704db3;
+        }
+
+        .card-header h3 {
+            font-size: 2rem;
+            font-weight: 450;
+            letter-spacing: 2px;
+            color: #f0deff;
+            text-shadow: 0 2px 5px #2e1b4a;
+            margin-bottom: 0;
+            line-height: 1.2;
+        }
+
+        /* 描述文字 */
+        .incantation {
+            font-size: 1.2rem;
+            margin-left: 0.5rem;
+            padding-right: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            color: #ddd0f0;
+            font-weight: 300;
+        }
+
+        .incantation .mystic-emoji {
+            font-size: 1.9rem;
+            filter: drop-shadow(0 0 5px #b384ff);
+            line-height: 1.2;
+        }
+
+        /* 神秘注脚 — 类似古籍批注 */
+        .footnote {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+            font-size: 1rem;
+            border-top: 1px solid rgba(200, 150, 255, 0.3);
+            padding-top: 1rem;
+            color: #bface0;
+            font-style: italic;
+            letter-spacing: 0.3px;
+        }
+
+        .footnote span {
+            background: rgba(30, 15, 40, 0.7);
+            padding: 0.3rem 1.2rem;
+            border-radius: 100px;
+            border: 1px solid #6b4f8f;
+            backdrop-filter: blur(4px);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-style: normal;
+        }
+
+        .footnote .relic {
+            color: #e3ceff;
+        }
+
+        /* 星语结语 */
+        .colophon {
+            background: rgba(8, 4, 16, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid #6b4f99;
+            border-radius: 60px;
+            padding: 1.5rem 2rem;
+            margin: 2.2rem 0 1.5rem;
+            text-align: center;
+            box-shadow: 0 0 30px #322252;
+        }
+
+        .colophon p {
+            font-size: 1.35rem;
+            color: #eedbff;
+            text-shadow: 0 0 6px #b385ff;
+            margin-bottom: 0.8rem;
+        }
+
+        .colophon .constellation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.5rem;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #bda5e6;
+        }
+
+        .colophon .constellation span {
+            border-bottom: 1px dotted #9b84c2;
+            padding-bottom: 2px;
+        }
+
+        /* 占卜标签组 */
+        .esoteric-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin: 2rem 0 0.5rem;
+        }
+
+        .esoteric-tag {
+            border: 1px solid #6f4f9f;
+            background: rgba(22, 12, 35, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 100px;
+            font-size: 1rem;
+            color: #dcc3ff;
+            box-shadow: 0 0 10px #4f3577;
+            letter-spacing: 0.8px;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #a77bdd, #cfaaff, #a77bdd, transparent);
+            margin: 2rem 0 1rem;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 460px) {
+            .card-header h3 {
+                font-size: 1.7rem;
+            }
+            .sigil-number {
+                font-size: 2rem;
+                min-width: 45px;
+            }
+            .incantation {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* 神秘装饰符号 */
+        .decor-left {
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 8rem;
+            opacity: 0.1;
+            pointer-events: none;
+            transform: rotate(-15deg);
+            color: #6a4e9b;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="grimoire">
+
+        <!-- 神秘卷首 -->
+        <div class="arcane-header">
+            <div class="moon-sigil">☾ ✦ ☽</div>
+            <h1>
+                🫸 玄学密录 🫷
+                <span>· 五则秘法 ·</span>
+            </h1>
+            <div class="sub-mystic">
+                <i>⬩</i> 古籍残卷·慎传 <i>⬩</i>
+            </div>
+            <!-- 占星符号装饰 -->
+            <div style="display: flex; justify-content: center; gap: 20px; margin-top: 18px; font-size: 1.8rem; opacity: 0.6; color: #c5acff;">
+                ♃ ♄ ♀ ☿ ♂
+            </div>
+        </div>
+
+        <!-- 卡片 1 —— 橘子皮开运法（神秘化命名：橘络·吉兆护符） 但保留原文案核心 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="sigil-number">Ⅰ</span>
+                <h3>🍊 橘络 · 吉兆护符</h3>
+            </div>
+            <div class="incantation">
+                <span class="mystic-emoji">⌘</span>
+                <span>吃完的橘皮晒干，纳入朱红锦囊或符袋随身。“橘”音通“吉”，可挡微尘霉运，七日一换，大吉之兆自显。</span>
+            </div>
+            <div class="footnote">
+                <span class="relic">⚚ 古法传承</span>
+                <span>☽ 月相：盈可施</span>
+            </div>
+        </div>
+
+        <!-- 卡片 2 —— 新月许愿指南 保留原本但加神秘描述 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="sigil-number">Ⅱ</span>
+                <h3>🌑 新月 · 誓约之笔</h3>
+            </div>
+            <div class="incantation">
+                <span class="mystic-emoji">✹</span>
+                <span>新月后四十八时辰内，以墨手书至多十愿（愈细愈真），折三折压于枕下。满月之时对月展读，以谢宇宙回响。</span>
+            </div>
+            <div class="footnote">
+                <span class="relic">🌕 满月见证</span>
+                <span>📜 羊皮纸更佳</span>
+            </div>
+        </div>
+
+        <!-- 卡片 3 —— 水晶月光充能 调整描述更神秘 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="sigil-number">Ⅲ</span>
+                <h3>💎 满月 · 水晶灌沐</h3>
+            </div>
+            <div class="incantation">
+                <span class="mystic-emoji">☾</span>
+                <span>望月之夜，将水晶（白晶/紫晶/粉晶）陈于窗台，受月光浸沐一夜，浊气尽散，晨起佩戴手感轻盈，灵波清澈。</span>
+            </div>
+            <div class="footnote">
+                <span class="relic">🔮 净化充能</span>
+                <span>🌙 月圆能量门</span>
+            </div>
+        </div>
+
+        <!-- 卡片 4 —— 幸运色穿搭术 融入神秘氛围 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="sigil-number">Ⅳ</span>
+                <h3>🌈 流日 · 色应天星</h3>
+            </div>
+            <div class="incantation">
+                <span class="mystic-emoji">🜁</span>
+                <span>每日依星历查当值幸运色（可借app或直觉），即便仅着同色内衣、袜带或发饰，亦能谐频全日气场，步履生辉。</span>
+            </div>
+            <div class="footnote">
+                <span class="relic">🎨 星君色谱</span>
+                <span>👁️ 暗藏玄机</span>
+            </div>
+        </div>
+
+        <!-- 卡片 5 —— 钱包钱母招财 提升格调 -->
+        <div class="card">
+            <div class="card-header">
+                <span class="sigil-number">Ⅴ</span>
+                <h3>💰 钱母 · 生生不息</h3>
+            </div>
+            <div class="incantation">
+                <span class="mystic-emoji">⑂</span>
+                <span>新钱包或常伴之钱夹内，置一张崭新连号纸钞，叠作三角或平展为“钱母”，永不花用。相传能引财气来归，钱流不绝。</span>
+            </div>
+            <div class="footnote">
+                <span class="relic">⚲ 招财锚点</span>
+                <span>🧧 宜藏于暗格</span>
+            </div>
+        </div>
+
+        <!-- 中间符文分隔线 -->
+        <hr>
+
+        <!-- 结语 · 占星共鸣 -->
+        <div class="colophon">
+            <p>✧ 玄之又玄 · 众妙之门 ✧</p>
+            <div class="constellation">
+                <span>♈︎ 白羊</span> <span>♉︎ 金牛</span> <span>♊︎ 双子</span> <span>♋︎ 巨蟹</span> <span>♌︎ 狮子</span> <span>♍︎ 处女</span>
+                <span>♎︎ 天秤</span> <span>♏︎ 天蝎</span> <span>♐︎ 射手</span> <span>♑︎ 摩羯</span> <span>♒︎ 水瓶</span> <span>♓︎ 双鱼</span>
+            </div>
+            <div style="margin-top: 16px; font-size: 1rem; color: #aa94cc;">
+                ⚡ 信则有 · 意念为引 · 但勿沉迷 ⚡
+            </div>
+        </div>
+
+        <!-- 神秘标签 类似占卜术语 -->
+        <div class="esoteric-tags">
+            <span class="esoteric-tag"># 秘仪手札</span>
+            <span class="esoteric-tag"># 吸引力共振</span>
+            <span class="esoteric-tag"># 符应</span>
+            <span class="esoteric-tag"># 新月许愿</span>
+            <span class="esoteric-tag"># 水晶净化</span>
+            <span class="esoteric-tag"># 钱母秘法</span>
+            <span class="esoteric-tag"># 幸运色占</span>
+        </div>
+
+        <!-- 极淡的装饰符号 营造神秘感 -->
+        <div style="text-align: center; margin-top: 30px; font-size: 1rem; color: #6a4e8a; opacity: 0.5; letter-spacing: 4px;">
+            ☥ ⟁ ☤ ⚶ ☯ ⚛
+        </div>
+        <div style="text-align: center; margin: 10px 0 20px; font-size: 0.9rem; color: #53457a;">
+            ⬩ 古籍残片 · 阅后即焚 ⬩
+        </div>
+    </div>
+
+    <!-- 背景深层装饰 固定幽灵符号（不干扰内容） -->
+    <div class="decor-left" style="left: -20px; top: 10%;">⚭</div>
+    <div class="decor-left" style="right: -20px; left: auto; top: 70%; transform: rotate(20deg);">⚯</div>
+</body>
+</html>
